@@ -43,8 +43,8 @@
         {
           "type": "git",
           "url": "https://github.com/shagovAlexei/cosmic-ext-lang-switch.git",
-          "tag": "v0.1.4",
-          "commit": "b5062bd4ac409e8d5abf6298d79fe93bbbfacdb8"
+          "tag": "v0.1.6",
+          "commit": "a96e639f31f70f733c23e3f2b0785c8e5f240cf6"
         },
         "./cargo-sources.json"
       ]

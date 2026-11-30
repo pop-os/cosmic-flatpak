@@ -64,8 +64,8 @@
         {
           "type": "git",
           "url": "https://github.com/elalonde/puron.git",
-          "tag": "v1.7.0",
-          "commit": "7017270b27a1fe1e703ad46f7dabcd13594c897a"
+          "tag": "v1.8.0",
+          "commit": "b7708a95e5f165799a6d320f0e6b9539a5f5d97a"
         },
         "cargo-sources.json"
       ],

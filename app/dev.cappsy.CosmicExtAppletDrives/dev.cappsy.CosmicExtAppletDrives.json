@@ -9,11 +9,29 @@
   "finish-args": [
     "--socket=wayland",
     "--socket=fallback-x11",
+    "--socket=session-bus",
+    "--talk-name=com.system76.CosmicSettingsDaemon.*",
     "--talk-name=com.system76.CosmicSettingsDaemon",
     "--talk-name=org.freedesktop.Flatpak",
     "--filesystem=xdg-config/cosmic:rw",
     "--filesystem=host",
-    "--share=ipc"
+    "--filesystem=xdg-run/gvfs",
+    "--share=ipc",
+    "--share=network",
+    "--talk-name=org.gtk.vfs.Daemon",
+    "--talk-name=org.gtk.vfs.Daemon.*",
+    "--talk-name=org.gtk.vfs.MountTracker",
+    "--talk-name=org.gtk.vfs.Metadata",
+    "--system-talk-name=org.freedesktop.UDisks2",
+    "--talk-name=org.freedesktop.portal.FileSystem",
+    "--talk-name=org.freedesktop.NetworkManager",
+    "--talk-name=org.gtk.vfs.AfcVolumeMonitor",
+    "--talk-name=org.gtk.vfs.GPhoto2VolumeMonitor",
+    "--talk-name=org.gtk.vfs.GoaVolumeMonitor",
+    "--talk-name=org.gtk.vfs.MTPVolumeMonitor",
+    "--talk-name=org.gtk.vfs.UDisks2VolumeMonitor",
+    "--talk-name=org.gtk.vfs.*",
+    "--talk-name=org.freedesktop.impl.portal.desktop.gtk"
   ],
   "build-options": {
     "append-path": "/usr/lib/sdk/rust-stable/bin",
@@ -31,16 +49,21 @@
         "install -Dm755 ./target/release/cosmic-ext-applet-drives -t /app/bin",
         "install -Dm644 ./resources/app.desktop /app/share/applications/dev.cappsy.CosmicExtAppletDrives.desktop",
         "install -Dm644 ./resources/app.metainfo.xml /app/share/metainfo/dev.cappsy.CosmicExtAppletDrives.metainfo.xml",
-        "install -Dm644 ./resources/icons/hicolor/scalable/apps/icon.svg /app/share/icons/hicolor/scalable/apps/dev.cappsy.CosmicExtAppletDrives-symbolic.svg"
+        "install -Dm644 ./resources/icons/hicolor/scalable/apps/icon.svg /app/share/icons/hicolor/scalable/apps/dev.cappsy.CosmicExtAppletDrives-symbolic.svg",
+        "install -Dm644 ./resources/icons/hicolor/scalable/apps/logo.svg /app/share/icons/hicolor/scalable/apps/dev.cappsy.CosmicExtAppletDrives.svg"
       ],
       "sources": [
         {
           "type": "git",
           "url": "https://github.com/cosmic-utils/cosmic-ext-applet-drives.git",
-          "tag": "v0.1.2"
+          "tag": "v0.2.0"
         },
         "./cargo-sources.json"
       ]
     }
   ]
 }
+
+
+
+

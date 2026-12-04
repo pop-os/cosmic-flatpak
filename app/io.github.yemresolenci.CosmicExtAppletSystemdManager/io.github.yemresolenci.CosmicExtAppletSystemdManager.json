@@ -15,7 +15,10 @@
     "--device=dri",
     "--filesystem=xdg-config/cosmic:rw",
     "--filesystem=xdg-config/CosmicExtAppletSystemdManager:create",
+    "--filesystem=xdg-config/systemd/user:ro",
+    "--filesystem=xdg-data/systemd/user:ro",
     "--talk-name=com.system76.CosmicSettingsDaemon",
+    "--talk-name=org.freedesktop.systemd1",
     "--system-talk-name=org.freedesktop.systemd1"
   ],
   "build-options": {
@@ -41,8 +44,8 @@
         {
           "type": "git",
           "url": "https://github.com/yemreSolenci/cosmic-ext-systemd-manager.git",
-          "tag": "v0.1.0",
-          "commit": "3cc39d69c1db8725e8d3e158c4747062c2d12b8b"
+          "tag": "v0.2.0",
+          "commit": "02d10103954ba5d0da8dfeb8dd43758017fbbcb9"
         },
         "cargo-sources.json"
       ]

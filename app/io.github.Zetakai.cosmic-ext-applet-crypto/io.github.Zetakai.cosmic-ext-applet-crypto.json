@@ -42,8 +42,8 @@
         {
           "type": "git",
           "url": "https://github.com/Gliana-Labs/cosmic-ext-applet-crypto.git",
-          "tag": "v0.1.5",
-          "commit": "ede0c61d23e611417045fd7a52c87c6aacf07313"
+          "tag": "v0.1.7",
+          "commit": "e03a5ac271d7574875732eeeff573af37d0f33ab"
         },
         "cargo-sources.json"
       ]

@@ -1,0 +1,123 @@
+{
+  "id": "io.github.shagovAlexei.holas",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "25.08",
+  "sdk": "org.freedesktop.Sdk",
+  "sdk-extensions": [
+    "org.freedesktop.Sdk.Extension.rust-stable"
+  ],
+  "base": "com.system76.Cosmic.BaseApp",
+  "base-version": "stable",
+  "command": "holas-applet",
+  "finish-args": [
+    "--socket=wayland",
+    "--share=ipc",
+    "--socket=pulseaudio",
+    "--share=network",
+    "--device=all",
+    "--filesystem=xdg-config/holas:create",
+    "--filesystem=xdg-config/cosmic:rw",
+    "--env=PYTHONPATH=/app/lib/python3.13/site-packages"
+  ],
+  "cleanup": [
+    "/include",
+    "/lib/pkgconfig",
+    "/share/man"
+  ],
+  "modules": [
+    {
+      "name": "arecord",
+      "buildsystem": "autotools",
+      "config-opts": [
+        "--disable-alsamixer",
+        "--disable-alsaconf",
+        "--disable-alsaloop",
+        "--disable-bat",
+        "--disable-nhlt",
+        "--disable-rst2man",
+        "--disable-xmlto",
+        "--disable-nls"
+      ],
+      "no-make-install": true,
+      "make-args": ["-C", "aplay"],
+      "post-install": [
+        "install -Dm0755 aplay/aplay /app/bin/aplay",
+        "ln -s aplay /app/bin/arecord"
+      ],
+      "sources": [
+        {
+          "type": "archive",
+          "url": "https://www.alsa-project.org/files/pub/utils/alsa-utils-1.2.16.tar.bz2",
+          "sha256": "092399d5e8749a1d5e188e393157521cec4b75693b60ebb79bbce728cff2232c"
+        }
+      ]
+    },
+    {
+      "name": "wl-clipboard",
+      "buildsystem": "meson",
+      "config-opts": ["-Dzshcompletiondir=no", "-Dfishcompletiondir=no"],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/bugaevc/wl-clipboard.git",
+          "tag": "v2.2.1",
+          "commit": "3eb912c274042cd5deed6b478b39908a12f37498"
+        }
+      ]
+    },
+    {
+      "name": "sounds",
+      "buildsystem": "simple",
+      "build-commands": [
+        "install -Dm0644 -t /app/share/sounds/freedesktop/stereo stereo/message.oga stereo/audio-volume-change.oga"
+      ],
+      "sources": [
+        {
+          "type": "archive",
+          "url": "https://people.freedesktop.org/~mccann/dist/sound-theme-freedesktop-0.8.tar.bz2",
+          "sha256": "cb518b20eef05ec2e82dda1fa89a292c1760dc023aba91b8aa69bafac85e8a14"
+        }
+      ]
+    },
+    {
+      "name": "python-deps",
+      "buildsystem": "simple",
+      "build-commands": [
+        "pip3 install --ignore-installed --no-index --no-build-isolation --find-links=. --prefix=/app *.whl evdev-*.tar.gz"
+      ],
+      "sources": [
+        "./pypi-sources.json"
+      ]
+    },
+    {
+      "name": "holas",
+      "buildsystem": "simple",
+      "build-options": {
+        "append-path": "/usr/lib/sdk/rust-stable/bin",
+        "env": {
+          "CARGO_HOME": "/run/build/holas/cargo"
+        }
+      },
+      "build-commands": [
+        "cp -r src/holas /app/lib/python3.13/site-packages/",
+        "printf '#!/usr/bin/python3\\nfrom holas.main import main\\nmain()\\n' > /app/bin/holas && chmod 0755 /app/bin/holas",
+        "cargo --offline fetch --manifest-path applet/Cargo.toml --verbose",
+        "cargo --offline build --release --verbose --manifest-path applet/Cargo.toml",
+        "install -Dm0755 applet/target/release/holas-applet /app/bin/holas-applet",
+        "install -Dm0644 res/io.github.shagovAlexei.holas.desktop /app/share/applications/io.github.shagovAlexei.holas.desktop",
+        "install -Dm0644 res/io.github.shagovAlexei.holas.settings.desktop /app/share/applications/io.github.shagovAlexei.holas.settings.desktop",
+        "install -Dm0644 res/io.github.shagovAlexei.holas.metainfo.xml /app/share/metainfo/io.github.shagovAlexei.holas.metainfo.xml",
+        "install -Dm0644 res/icons/hicolor/scalable/apps/io.github.shagovAlexei.holas.svg /app/share/icons/hicolor/scalable/apps/io.github.shagovAlexei.holas.svg"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/shagovAlexei/holas.git",
+          "tag": "v0.1.0",
+          "commit": "f4a862c3e3de814d17273c66d0860cb94e70c8dd"
+        },
+        "./cargo-sources.json"
+      ]
+    }
+  ]
+}

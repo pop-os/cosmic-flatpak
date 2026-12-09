@@ -1,0 +1,48 @@
+{
+    "id": "io.github.AnyookDev.cosmic-ext-net-info",
+    "runtime": "org.freedesktop.Platform",
+    "runtime-version": "25.08",
+    "sdk": "org.freedesktop.Sdk",
+    "sdk-extensions": [
+        "org.freedesktop.Sdk.Extension.rust-stable"
+    ],
+    "command": "cosmic-ext-net-info",
+    "finish-args": [
+        "--share=network",
+        "--socket=wayland",
+        "--device=dri",
+        "--filesystem=xdg-config/cosmic:rw",
+        "--talk-name=com.system76.CosmicSettingsDaemon",
+        "--talk-name=com.system76.CosmicSettingsDaemon.*",
+        "--system-talk-name=org.freedesktop.NetworkManager"
+    ],
+    "build-options": {
+        "append-path": "/usr/lib/sdk/rust-stable/bin",
+        "env": {
+            "CARGO_HOME": "/run/build/cosmic-ext-net-info/cargo"
+        }
+    },
+    "modules": [
+        {
+            "name": "cosmic-ext-net-info",
+            "buildsystem": "simple",
+            "build-commands": [
+                "cargo --offline fetch --manifest-path Cargo.toml --verbose",
+                "cargo --offline build --release --verbose",
+                "install -Dm0755 ./target/release/cosmic-ext-net-info /app/bin/cosmic-ext-net-info",
+                "install -Dm0644 ./data/io.github.AnyookDev.cosmic-ext-net-info.desktop -t /app/share/applications/",
+                "install -Dm0644 ./data/io.github.AnyookDev.cosmic-ext-net-info.metainfo.xml -t /app/share/metainfo/",
+                "install -Dm0644 ./data/icons/scalable/apps/io.github.AnyookDev.cosmic-ext-net-info.svg -t /app/share/icons/hicolor/scalable/apps/"
+            ],
+            "sources": [
+                {
+                    "type": "git",
+                    "url": "https://github.com/AnyookDev/cosmic-ext-net-info.git",
+                    "tag": "v0.3.0",
+                    "commit": "6ea4d8e87a29e7183ce7591927a31b82199f867f"
+                },
+                "cargo-sources.json"
+            ]
+        }
+    ]
+}

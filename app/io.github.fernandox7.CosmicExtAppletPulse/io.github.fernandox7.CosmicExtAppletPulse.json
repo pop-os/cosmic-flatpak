@@ -1,0 +1,63 @@
+{
+  "$schema": "https://raw.githubusercontent.com/flatpak/flatpak-builder/main/data/flatpak-manifest.schema.json",
+  "id": "io.github.fernandox7.CosmicExtAppletPulse",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "25.08",
+  "base": "com.system76.Cosmic.BaseApp",
+  "base-version": "stable",
+  "sdk": "org.freedesktop.Sdk",
+  "sdk-extensions": [
+    "org.freedesktop.Sdk.Extension.rust-stable"
+  ],
+  "command": "cosmic-ext-applet-pulse",
+  "finish-args": [
+    "--share=ipc",
+    "--share=network",
+    "--socket=wayland",
+    "--device=dri",
+    "--filesystem=xdg-config/cosmic:ro",
+    "--filesystem=xdg-config/cosmic/io.github.fernandox7.CosmicExtAppletPulse:create",
+    "--talk-name=com.system76.CosmicSettingsDaemon",
+    "--talk-name=com.system76.CosmicSettingsDaemon.*",
+    "--talk-name=org.freedesktop.Flatpak",
+    "--system-talk-name=org.freedesktop.UDisks2",
+    "--system-talk-name=com.system76.PowerDaemon",
+    "--system-talk-name=org.freedesktop.UPower.PowerProfiles",
+    "--system-talk-name=net.hadess.PowerProfiles",
+    "--system-talk-name=org.freedesktop.NetworkManager"
+  ],
+  "build-options": {
+    "append-path": "/usr/lib/sdk/rust-stable/bin",
+    "env": {
+      "CARGO_HOME": "/run/build/cosmic-ext-applet-pulse/cargo",
+      "CARGO_NET_OFFLINE": "true"
+    }
+  },
+  "modules": [
+    {
+      "name": "cosmic-ext-applet-pulse",
+      "buildsystem": "simple",
+      "build-commands": [
+        "cargo --offline fetch --manifest-path Cargo.toml --locked --verbose",
+        "cargo --offline build --release --locked -p cosmic-ext-applet-pulse --verbose",
+        "install -Dm755 target/release/cosmic-ext-applet-pulse /app/bin/cosmic-ext-applet-pulse",
+        "install -Dm644 data/io.github.fernandox7.CosmicExtAppletPulse.desktop /app/share/applications/io.github.fernandox7.CosmicExtAppletPulse.desktop",
+        "install -Dm644 data/io.github.fernandox7.CosmicExtAppletPulse.metainfo.xml /app/share/metainfo/io.github.fernandox7.CosmicExtAppletPulse.metainfo.xml",
+        "install -Dm644 data/icons/hicolor/scalable/apps/io.github.fernandox7.CosmicExtAppletPulse.svg /app/share/icons/hicolor/scalable/apps/io.github.fernandox7.CosmicExtAppletPulse.svg",
+        "install -Dm644 data/icons/hicolor/scalable/apps/io.github.fernandox7.CosmicExtAppletPulse-symbolic.svg /app/share/icons/hicolor/scalable/apps/io.github.fernandox7.CosmicExtAppletPulse-symbolic.svg",
+        "install -Dm644 LICENSE-GPL-3.0 /app/share/licenses/io.github.fernandox7.CosmicExtAppletPulse/LICENSE-GPL-3.0",
+        "install -Dm644 LICENSE-MPL-2.0 /app/share/licenses/io.github.fernandox7.CosmicExtAppletPulse/LICENSE-MPL-2.0",
+        "install -Dm644 NOTICE /app/share/licenses/io.github.fernandox7.CosmicExtAppletPulse/NOTICE"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/FernandoX7/cosmic-ext-applet-pulse.git",
+          "tag": "v0.1.0",
+          "commit": "0f537b28cdee15aa3563bbcd2171d31f4f894b54"
+        },
+        "cargo-sources.json"
+      ]
+    }
+  ]
+}

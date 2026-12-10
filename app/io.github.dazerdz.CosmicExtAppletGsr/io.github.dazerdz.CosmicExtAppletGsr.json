@@ -1,0 +1,51 @@
+{
+  "id": "io.github.dazerdz.CosmicExtAppletGsr",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "25.08",
+  "base": "com.system76.Cosmic.BaseApp",
+  "base-version": "stable",
+  "sdk": "org.freedesktop.Sdk",
+  "sdk-extensions": [
+    "org.freedesktop.Sdk.Extension.rust-stable"
+  ],
+  "command": "cosmic-ext-applet-gsr",
+  "finish-args": [
+    "--socket=wayland",
+    "--share=ipc",
+    "--device=dri",
+    "--filesystem=xdg-config/cosmic:ro",
+    "--talk-name=com.system76.CosmicSettingsDaemon",
+    "--talk-name=com.system76.CosmicSettingsDaemon.*",
+    "--talk-name=org.freedesktop.Flatpak"
+  ],
+  "build-options": {
+    "append-path": "/usr/lib/sdk/rust-stable/bin",
+    "env": {
+      "CARGO_HOME": "/run/build/cosmic-ext-applet-gsr/cargo"
+    }
+  },
+  "modules": [
+    {
+      "name": "cosmic-ext-applet-gsr",
+      "buildsystem": "simple",
+      "build-commands": [
+        "test -f cargo/config && mv cargo/config cargo/config.toml || true",
+        "cargo --offline build --release --locked",
+        "install -Dm0755 target/release/cosmic-ext-applet-gsr /app/bin/cosmic-ext-applet-gsr",
+        "install -Dm0644 target/xdgen/app.desktop /app/share/applications/io.github.dazerdz.CosmicExtAppletGsr.desktop",
+        "install -Dm0644 target/xdgen/app.metainfo.xml /app/share/metainfo/io.github.dazerdz.CosmicExtAppletGsr.metainfo.xml",
+        "install -Dm0644 resources/icon.svg /app/share/icons/hicolor/scalable/apps/io.github.dazerdz.CosmicExtAppletGsr.svg",
+        "install -Dm0644 resources/icon-symbolic.svg /app/share/icons/hicolor/scalable/apps/io.github.dazerdz.CosmicExtAppletGsr-symbolic.svg"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/dazerdz/cosmic-ext-applet-gsr.git",
+          "tag": "v0.1.3",
+          "commit": "6f5ddcff76e48632683316e4cab559c41199d5e2"
+        },
+        "cargo-sources.json"
+      ]
+    }
+  ]
+}

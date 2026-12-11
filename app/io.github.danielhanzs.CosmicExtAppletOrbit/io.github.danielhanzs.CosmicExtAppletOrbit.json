@@ -50,8 +50,8 @@
         {
           "type": "git",
           "url": "https://github.com/danielhanzs/cosmic-ext-applet-orbit.git",
-          "tag": "v2.2.6",
-          "commit": "b348202b6795d45b85dd568277e1445628fcdc33"
+          "tag": "v2.2.9",
+          "commit": "7467444310ed8ccda6566e57168c038a0c953250"
         },
         "cargo-sources.json"
       ]

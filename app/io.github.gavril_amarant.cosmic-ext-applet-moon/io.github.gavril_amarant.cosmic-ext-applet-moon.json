@@ -35,8 +35,8 @@
         {
           "type": "git",
           "url": "https://github.com/gavril-amarant/cosmic-applet-moon.git",
-          "commit": "878b7a99551b48c41f4f0ff8708e0309dc14aada",
-          "tag": "v1.1.3"
+          "commit": "9f78d5dc8ed677e62bf8f427d9ce89bea74931f6",
+          "tag": "v1.1.4"
         },
         "cargo-sources.json"
       ]

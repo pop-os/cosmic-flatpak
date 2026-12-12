@@ -1,0 +1,82 @@
+{
+    "id": "io.github.prestonbrown.cosmic-ext-previewer",
+    "runtime": "org.freedesktop.Platform",
+    "runtime-version": "25.08",
+    "base": "com.system76.Cosmic.BaseApp",
+    "base-version": "stable",
+    "sdk": "org.freedesktop.Sdk",
+    "sdk-extensions": [
+        "org.freedesktop.Sdk.Extension.rust-stable"
+    ],
+    "command": "cosmic-ext-previewer",
+    "finish-args": [
+        "--share=ipc",
+        "--socket=wayland",
+        "--socket=fallback-x11",
+        "--device=dri",
+        "--socket=pulseaudio",
+        "--filesystem=host:ro"
+    ],
+    "build-options": {
+        "append-path": "/usr/lib/sdk/rust-stable/bin",
+        "env": {
+            "CARGO_HOME": "/run/build/cosmic-ext-previewer/cargo",
+            "CARGO_NET_OFFLINE": "true",
+            "TRIDI_OCCT": "bundled"
+        }
+    },
+    "modules": [
+        {
+            "name": "cosmic-ext-previewer",
+            "buildsystem": "simple",
+            "build-options": {
+                "env": {
+                    "COSMIC_EXT_PREVIEWER_PDFIUM_BLOB": "/run/build/cosmic-ext-previewer/pdfium/lib/libpdfium.so"
+                }
+            },
+            "build-commands": [
+                "cargo build --release --offline --locked --features step-occt",
+                "install -Dm0755 target/release/cosmic-ext-previewer /app/bin/cosmic-ext-previewer",
+                "install -Dm0644 res/${FLATPAK_ID}.desktop /app/share/applications/${FLATPAK_ID}.desktop",
+                "install -Dm0644 res/${FLATPAK_ID}.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg",
+                "install -Dm0644 res/${FLATPAK_ID}-symbolic.svg /app/share/icons/hicolor/symbolic/apps/${FLATPAK_ID}-symbolic.svg",
+                "install -Dm0644 res/${FLATPAK_ID}.xml /app/share/mime/packages/${FLATPAK_ID}.xml",
+                "install -Dm0644 flatpak/${FLATPAK_ID}.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml",
+                "install -Dm0644 res/cosmic-ext-previewer.1 /app/share/man/man1/cosmic-ext-previewer.1",
+                "sed 's|^Exec=.*|Exec=/app/bin/cosmic-ext-previewer --dbus-service|' res/${FLATPAK_ID}.service > service",
+                "install -Dm0644 service /app/share/dbus-1/services/${FLATPAK_ID}.service",
+                "install -Dm0644 -t /app/share/licenses/${FLATPAK_ID} LICENSE THIRD-PARTY.md",
+                "install -Dm0644 pdfium/LICENSE /app/share/licenses/${FLATPAK_ID}/pdfium-LICENSE"
+            ],
+            "sources": [
+                {
+                    "type": "git",
+                    "url": "https://github.com/prestonbrown/cosmic-ext-previewer.git",
+                    "tag": "v0.2.0",
+                    "commit": "a3d03e05aa44df430fc87297cd8c0bebd943d96e"
+                },
+                "cargo-sources.json",
+                {
+                    "type": "archive",
+                    "url": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-linux-x64.tgz",
+                    "sha256": "c3af580f9df0fef9545b44115bc5ea440f286956b5f231df69fb373b8efc4f69",
+                    "strip-components": 0,
+                    "dest": "pdfium",
+                    "only-arches": [
+                        "x86_64"
+                    ]
+                },
+                {
+                    "type": "archive",
+                    "url": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/7999/pdfium-linux-arm64.tgz",
+                    "sha256": "a19862a36e2b2da3c3fb43f0deef45fbbc331f58cd47943782ae4bd9db4c66d9",
+                    "strip-components": 0,
+                    "dest": "pdfium",
+                    "only-arches": [
+                        "aarch64"
+                    ]
+                }
+            ]
+        }
+    ]
+}

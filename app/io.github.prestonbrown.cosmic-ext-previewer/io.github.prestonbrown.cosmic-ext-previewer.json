@@ -52,8 +52,8 @@
                 {
                     "type": "git",
                     "url": "https://github.com/prestonbrown/cosmic-ext-previewer.git",
-                    "tag": "v0.2.0",
-                    "commit": "a3d03e05aa44df430fc87297cd8c0bebd943d96e"
+                    "tag": "v0.2.1",
+                    "commit": "37686f7a014eba73a58540c934a3a82d75aa605f"
                 },
                 "cargo-sources.json",
                 {

@@ -1,7 +1,7 @@
 {
   "id": "dev.DBrox.CosmicSystemMonitor",
   "runtime": "org.freedesktop.Platform",
-  "runtime-version": "25.08",
+  "runtime-version": "26.08",
   "sdk": "org.freedesktop.Sdk",
   "sdk-extensions": ["org.freedesktop.Sdk.Extension.rust-stable"],
   "base": "com.system76.Cosmic.BaseApp",
@@ -40,7 +40,7 @@
         {
           "type": "git",
           "url": "https://github.com/D-Brox/cosmic-ext-applet-system-monitor.git",
-          "commit": "b5ee81de4c4e1033e017eab22b1b40d02a672ba7"
+          "commit": "f19434d84bf05ef1704921dfda4776b3c423ac40"
         },
         "generated-sources.json"
       ]

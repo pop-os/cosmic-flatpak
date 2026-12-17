@@ -46,8 +46,8 @@
         {
           "type": "git",
           "url": "https://github.com/elalonde/sundog.git",
-          "tag": "v1.0.2",
-          "commit": "80d491fbff502f43f9247e88f0f5889392dde7ca"
+          "tag": "v1.0.3",
+          "commit": "fc51fbc8015586fe21d455cab4e0ac1fa8a7d61e"
         },
         "cargo-sources.json"
       ]

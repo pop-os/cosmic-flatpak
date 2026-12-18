@@ -12,7 +12,6 @@
     "--share=ipc",
     "--socket=wayland",
     "--socket=fallback-x11",
-    "--own-name=io.github.nalladev.CosmicExtAppletEyedropper",
     "--talk-name=com.system76.CosmicSettingsDaemon.*",
     "--talk-name=com.system76.CosmicSettingsDaemon",
     "--filesystem=xdg-config/cosmic:rw",
@@ -42,7 +41,7 @@
         {
           "type": "git",
           "url": "https://github.com/nalladev/cosmic-ext-applet-eyedropper.git",
-          "tag": "v0.6.8"
+          "tag": "v0.6.9"
         },
         "cargo-sources.json"
       ]

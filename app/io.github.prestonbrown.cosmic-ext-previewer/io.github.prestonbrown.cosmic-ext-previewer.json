@@ -15,7 +15,10 @@
         "--socket=fallback-x11",
         "--device=dri",
         "--socket=pulseaudio",
-        "--filesystem=host:ro"
+        "--filesystem=home:ro",
+        "--filesystem=/media:ro",
+        "--filesystem=/run/media:ro",
+        "--filesystem=/mnt:ro"
     ],
     "build-options": {
         "append-path": "/usr/lib/sdk/rust-stable/bin",

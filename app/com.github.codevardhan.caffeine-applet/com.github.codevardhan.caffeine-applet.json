@@ -44,8 +44,8 @@
         {
           "type": "git",
           "url": "https://github.com/codevardhan/caffeine-applet.git",
-          "tag": "v0.1.5",
-          "commit": "9b94aae226d47cc9a06f7e7c368883862af187f9"
+          "tag": "v0.1.6",
+          "commit": "9a0b5fd7c85c46e7c3de9716251416f5f8311812"
         },
         "./cargo-sources.json"
       ]

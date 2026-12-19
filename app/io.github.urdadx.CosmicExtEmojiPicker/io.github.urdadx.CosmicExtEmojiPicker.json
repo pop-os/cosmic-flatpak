@@ -1,0 +1,95 @@
+{
+  "id": "io.github.urdadx.CosmicExtEmojiPicker",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "25.08",
+  "sdk": "org.freedesktop.Sdk",
+  "sdk-extensions": [
+    "org.freedesktop.Sdk.Extension.rust-stable"
+  ],
+  "command": "cosmic-ext-emoji-picker",
+  "finish-args": [
+    "--share=ipc",
+    "--socket=wayland",
+    "--filesystem=/run/user",
+    "--device=dri",
+    "--filesystem=xdg-config/cosmic:rw"
+  ],
+  "modules": [
+    {
+      "name": "wtype",
+      "buildsystem": "meson",
+      "cleanup": [
+        "/share/man"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/atx/wtype.git",
+          "tag": "v0.4",
+          "commit": "d71be3a7b3f93b534a2823fd68cabd7ac2a02359"
+        }
+      ]
+    },
+    {
+      "name": "wl-clipboard",
+      "buildsystem": "meson",
+      "cleanup": [
+        "/share/man",
+        "/share/bash-completion"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/bugaevc/wl-clipboard.git",
+          "tag": "v2.2.1",
+          "commit": "3eb912c274042cd5deed6b478b39908a12f37498"
+        }
+      ],
+      "config-opts": [
+        "-Dzshcompletiondir=no",
+        "-Dfishcompletiondir=no"
+      ]
+    },
+    {
+      "name": "emoji-test",
+      "buildsystem": "simple",
+      "build-commands": [
+        "install -Dm0644 emoji-test.txt -t /app/share/unicode/emoji"
+      ],
+      "sources": [
+        {
+          "type": "file",
+          "url": "https://unicode.org/Public/emoji/15.1/emoji-test.txt",
+          "sha256": "d876ee249aa28eaa76cfa6dfaa702847a8d13b062aa488d465d0395ee8137ed9"
+        }
+      ]
+    },
+    {
+      "name": "cosmic-ext-emoji-picker",
+      "buildsystem": "simple",
+      "build-options": {
+        "append-path": "/usr/lib/sdk/rust-stable/bin",
+        "env": {
+          "CARGO_HOME": "/run/build/cosmic-ext-emoji-picker/cargo"
+        }
+      },
+      "build-commands": [
+        "cargo --offline fetch --manifest-path Cargo.toml --verbose",
+        "cargo --offline build --release --verbose",
+        "install -Dm0755 target/release/cosmic-ext-emoji-picker -t /app/bin",
+        "install -Dm0644 res/io.github.urdadx.CosmicExtEmojiPicker.desktop -t /app/share/applications",
+        "install -Dm0644 res/io.github.urdadx.CosmicExtEmojiPicker.metainfo.xml -t /app/share/metainfo",
+        "install -Dm0644 res/io.github.urdadx.CosmicExtEmojiPicker.svg -t /app/share/icons/hicolor/scalable/apps"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/urdadx/cosmic-ext-emoji-picker.git",
+          "tag": "v0.2.0",
+          "commit": "fee350ebda56ccd6984bc125c73491533ec2da33"
+        },
+        "cargo-sources.json"
+      ]
+    }
+  ]
+}

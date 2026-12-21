@@ -50,8 +50,8 @@
         {
           "type": "git",
           "url": "https://github.com/danielhanzs/cosmic-ext-applet-ctrl-space.git",
-          "tag": "v2.4.1",
-          "commit": "008868610afb9dce8401eb30894a36c8c6f2fc3f"
+          "tag": "v2.4.6",
+          "commit": "ba4fd23234b9bf799179c9bbf763a408c993552c"
         },
         "cargo-sources.json"
       ]

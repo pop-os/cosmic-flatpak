@@ -50,12 +50,12 @@
         {
           "type": "git",
           "url": "https://github.com/danielhanzs/ctrl-space.git",
-          "tag": "v2.5.0",
+          "tag": "v2.5.1",
           "x-checker-data": {
             "type": "git",
             "tag-pattern": "^v([\\d.]+)$"
           },
-          "commit": "8bf75b3a31bc95212d51374a25370c3c1b7de108"
+          "commit": "6c1b25904a7517415827db4f53e3ffc2afe6434e"
         },
         "cargo-sources.json"
       ]

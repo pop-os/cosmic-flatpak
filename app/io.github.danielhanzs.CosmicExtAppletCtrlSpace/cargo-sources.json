@@ -26,8 +26,8 @@
     {
         "type": "git",
         "url": "https://github.com/pop-os/libcosmic",
-        "commit": "79908032b81e96af336b7cb8511ecff951e8cf90",
-        "dest": "flatpak-cargo/git/libcosmic-7990803"
+        "commit": "19129b617c6ba18f88aaab2e7d0ab883d2d9e01f",
+        "dest": "flatpak-cargo/git/libcosmic-19129b6"
     },
     {
         "type": "git",
@@ -44,14 +44,14 @@
     {
         "type": "git",
         "url": "https://github.com/pop-os/freedesktop-icons",
-        "commit": "ab4c57b8e416c6af9297cb04d101889896fd9a92",
-        "dest": "flatpak-cargo/git/freedesktop-icons-ab4c57b"
+        "commit": "a06777ce761ee553546df64c0f3ac09234c907e5",
+        "dest": "flatpak-cargo/git/freedesktop-icons-a06777c"
     },
     {
         "type": "git",
         "url": "https://github.com/pop-os/cosmic-panel",
-        "commit": "2c07a1af343e4da7d449fdae94af3695dc136afc",
-        "dest": "flatpak-cargo/git/cosmic-panel-2c07a1a"
+        "commit": "52b13c3c7d4c255ff662450a7f8edaadb50dcfc3",
+        "dest": "flatpak-cargo/git/cosmic-panel-52b13c3"
     },
     {
         "type": "git",
@@ -62,8 +62,8 @@
     {
         "type": "git",
         "url": "https://github.com/pop-os/cosmic-settings-daemon",
-        "commit": "ce59aedbff6b427094cfee094d9baaf76263967a",
-        "dest": "flatpak-cargo/git/cosmic-settings-daemon-ce59aed"
+        "commit": "966416c83285324d54fb9c5addbcd1e0cd393b86",
+        "dest": "flatpak-cargo/git/cosmic-settings-daemon-966416c"
     },
     {
         "type": "git",
@@ -936,7 +936,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-7990803/iced/build_helpers\" \"cargo/vendor/build_helpers\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-19129b6/iced/build_helpers\" \"cargo/vendor/build_helpers\""
         ]
     },
     {
@@ -1416,7 +1416,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-7990803/cosmic-config\" \"cargo/vendor/cosmic-config\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-19129b6/cosmic-config\" \"cargo/vendor/cosmic-config\""
         ]
     },
     {
@@ -1434,7 +1434,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-7990803/cosmic-config-derive\" \"cargo/vendor/cosmic-config-derive\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-19129b6/cosmic-config-derive\" \"cargo/vendor/cosmic-config-derive\""
         ]
     },
     {
@@ -1452,7 +1452,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/freedesktop-icons-ab4c57b/.\" \"cargo/vendor/cosmic-freedesktop-icons\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/freedesktop-icons-a06777c/.\" \"cargo/vendor/cosmic-freedesktop-icons\""
         ]
     },
     {
@@ -1470,7 +1470,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-7990803/cosmic-launch\" \"cargo/vendor/cosmic-launch\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-19129b6/cosmic-launch\" \"cargo/vendor/cosmic-launch\""
         ]
     },
     {
@@ -1488,7 +1488,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/cosmic-panel-2c07a1a/cosmic-panel-config\" \"cargo/vendor/cosmic-panel-config\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/cosmic-panel-52b13c3/cosmic-panel-config\" \"cargo/vendor/cosmic-panel-config\""
         ]
     },
     {
@@ -1560,7 +1560,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/cosmic-settings-daemon-ce59aed/config\" \"cargo/vendor/cosmic-settings-config\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/cosmic-settings-daemon-966416c/config\" \"cargo/vendor/cosmic-settings-config\""
         ]
     },
     {
@@ -1609,7 +1609,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-7990803/cosmic-theme\" \"cargo/vendor/cosmic-theme\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-19129b6/cosmic-theme\" \"cargo/vendor/cosmic-theme\""
         ]
     },
     {
@@ -3137,7 +3137,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-7990803/iced\" \"cargo/vendor/iced\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-19129b6/iced\" \"cargo/vendor/iced\""
         ]
     },
     {
@@ -3155,7 +3155,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-7990803/iced/accessibility\" \"cargo/vendor/iced_accessibility\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-19129b6/iced/accessibility\" \"cargo/vendor/iced_accessibility\""
         ]
     },
     {
@@ -3173,7 +3173,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-7990803/iced/core\" \"cargo/vendor/iced_core\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-19129b6/iced/core\" \"cargo/vendor/iced_core\""
         ]
     },
     {
@@ -3191,7 +3191,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-7990803/iced/debug\" \"cargo/vendor/iced_debug\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-19129b6/iced/debug\" \"cargo/vendor/iced_debug\""
         ]
     },
     {
@@ -3209,7 +3209,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-7990803/iced/futures\" \"cargo/vendor/iced_futures\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-19129b6/iced/futures\" \"cargo/vendor/iced_futures\""
         ]
     },
     {
@@ -3227,7 +3227,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-7990803/iced/graphics\" \"cargo/vendor/iced_graphics\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-19129b6/iced/graphics\" \"cargo/vendor/iced_graphics\""
         ]
     },
     {
@@ -3245,7 +3245,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-7990803/iced/program\" \"cargo/vendor/iced_program\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-19129b6/iced/program\" \"cargo/vendor/iced_program\""
         ]
     },
     {
@@ -3263,7 +3263,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-7990803/iced/renderer\" \"cargo/vendor/iced_renderer\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-19129b6/iced/renderer\" \"cargo/vendor/iced_renderer\""
         ]
     },
     {
@@ -3281,7 +3281,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-7990803/iced/runtime\" \"cargo/vendor/iced_runtime\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-19129b6/iced/runtime\" \"cargo/vendor/iced_runtime\""
         ]
     },
     {
@@ -3299,7 +3299,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-7990803/iced/tiny_skia\" \"cargo/vendor/iced_tiny_skia\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-19129b6/iced/tiny_skia\" \"cargo/vendor/iced_tiny_skia\""
         ]
     },
     {
@@ -3317,7 +3317,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-7990803/iced/wgpu\" \"cargo/vendor/iced_wgpu\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-19129b6/iced/wgpu\" \"cargo/vendor/iced_wgpu\""
         ]
     },
     {
@@ -3335,7 +3335,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-7990803/iced/widget\" \"cargo/vendor/iced_widget\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-19129b6/iced/widget\" \"cargo/vendor/iced_widget\""
         ]
     },
     {
@@ -3353,7 +3353,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-7990803/iced/winit\" \"cargo/vendor/iced_winit\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-19129b6/iced/winit\" \"cargo/vendor/iced_winit\""
         ]
     },
     {
@@ -4333,20 +4333,20 @@
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://static.crates.io/crates/libc/libc-0.2.191.crate",
-        "sha256": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
-        "dest": "cargo/vendor/libc-0.2.191"
+        "url": "https://static.crates.io/crates/libc/libc-0.2.192.crate",
+        "sha256": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
+        "dest": "cargo/vendor/libc-0.2.192"
     },
     {
         "type": "inline",
-        "contents": "{\"package\": \"65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a\", \"files\": {}}",
-        "dest": "cargo/vendor/libc-0.2.191",
+        "contents": "{\"package\": \"8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308\", \"files\": {}}",
+        "dest": "cargo/vendor/libc-0.2.192",
         "dest-filename": ".cargo-checksum.json"
     },
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-7990803/.\" \"cargo/vendor/libcosmic\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/libcosmic-19129b6/.\" \"cargo/vendor/libcosmic\""
         ]
     },
     {
@@ -7335,27 +7335,27 @@
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://static.crates.io/crates/tracing/tracing-0.1.44.crate",
-        "sha256": "63e71662fa4b2a2c3a26f570f037eb95bb1f85397f3cd8076caed2f026a6d100",
-        "dest": "cargo/vendor/tracing-0.1.44"
+        "url": "https://static.crates.io/crates/tracing/tracing-0.1.45.crate",
+        "sha256": "9261c4c33832b1ab2d4467efefbcb48b616461db0bc85dbbb398ef8058d71e77",
+        "dest": "cargo/vendor/tracing-0.1.45"
     },
     {
         "type": "inline",
-        "contents": "{\"package\": \"63e71662fa4b2a2c3a26f570f037eb95bb1f85397f3cd8076caed2f026a6d100\", \"files\": {}}",
-        "dest": "cargo/vendor/tracing-0.1.44",
+        "contents": "{\"package\": \"9261c4c33832b1ab2d4467efefbcb48b616461db0bc85dbbb398ef8058d71e77\", \"files\": {}}",
+        "dest": "cargo/vendor/tracing-0.1.45",
         "dest-filename": ".cargo-checksum.json"
     },
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://static.crates.io/crates/tracing-attributes/tracing-attributes-0.1.31.crate",
-        "sha256": "7490cfa5ec963746568740651ac6781f701c9c5ea257c58e057f3ba8cf69e8da",
-        "dest": "cargo/vendor/tracing-attributes-0.1.31"
+        "url": "https://static.crates.io/crates/tracing-attributes/tracing-attributes-0.1.32.crate",
+        "sha256": "a1bf18edb3c3149ac77584ae2b04ad490ff938f9acf35a61296cf105509fef64",
+        "dest": "cargo/vendor/tracing-attributes-0.1.32"
     },
     {
         "type": "inline",
-        "contents": "{\"package\": \"7490cfa5ec963746568740651ac6781f701c9c5ea257c58e057f3ba8cf69e8da\", \"files\": {}}",
-        "dest": "cargo/vendor/tracing-attributes-0.1.31",
+        "contents": "{\"package\": \"a1bf18edb3c3149ac77584ae2b04ad490ff938f9acf35a61296cf105509fef64\", \"files\": {}}",
+        "dest": "cargo/vendor/tracing-attributes-0.1.32",
         "dest-filename": ".cargo-checksum.json"
     },
     {
@@ -9072,7 +9072,7 @@
     {
         "type": "shell",
         "commands": [
-            "cp -r --reflink=auto \"flatpak-cargo/git/cosmic-panel-2c07a1a/xdg-shell-wrapper-config\" \"cargo/vendor/xdg-shell-wrapper-config\""
+            "cp -r --reflink=auto \"flatpak-cargo/git/cosmic-panel-52b13c3/xdg-shell-wrapper-config\" \"cargo/vendor/xdg-shell-wrapper-config\""
         ]
     },
     {
@@ -9246,14 +9246,14 @@
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://static.crates.io/crates/zbus/zbus-6.6.0.crate",
-        "sha256": "1e0ea2f1a9da0558d47969ca08a4bb5397aa0a2d1e700e599c72f2064b2c0abe",
-        "dest": "cargo/vendor/zbus-6.6.0"
+        "url": "https://static.crates.io/crates/zbus/zbus-6.8.0.crate",
+        "sha256": "9aefdaeb64fd23280fd64bb0a13426ee68489806517c05b2702156b0c7199882",
+        "dest": "cargo/vendor/zbus-6.8.0"
     },
     {
         "type": "inline",
-        "contents": "{\"package\": \"1e0ea2f1a9da0558d47969ca08a4bb5397aa0a2d1e700e599c72f2064b2c0abe\", \"files\": {}}",
-        "dest": "cargo/vendor/zbus-6.6.0",
+        "contents": "{\"package\": \"9aefdaeb64fd23280fd64bb0a13426ee68489806517c05b2702156b0c7199882\", \"files\": {}}",
+        "dest": "cargo/vendor/zbus-6.8.0",
         "dest-filename": ".cargo-checksum.json"
     },
     {
@@ -9298,14 +9298,14 @@
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://static.crates.io/crates/zbus_macros/zbus_macros-6.6.0.crate",
-        "sha256": "f6101224e3a5ff01f23f19510837e30aae926060869781b79f7b230203420c26",
-        "dest": "cargo/vendor/zbus_macros-6.6.0"
+        "url": "https://static.crates.io/crates/zbus_macros/zbus_macros-6.8.0.crate",
+        "sha256": "1dfa059ddc1df07102fa4990cce0fa04b784ed11da0633e4ef77b0fdf088b9e8",
+        "dest": "cargo/vendor/zbus_macros-6.8.0"
     },
     {
         "type": "inline",
-        "contents": "{\"package\": \"f6101224e3a5ff01f23f19510837e30aae926060869781b79f7b230203420c26\", \"files\": {}}",
-        "dest": "cargo/vendor/zbus_macros-6.6.0",
+        "contents": "{\"package\": \"1dfa059ddc1df07102fa4990cce0fa04b784ed11da0633e4ef77b0fdf088b9e8\", \"files\": {}}",
+        "dest": "cargo/vendor/zbus_macros-6.8.0",
         "dest-filename": ".cargo-checksum.json"
     },
     {
@@ -9493,14 +9493,40 @@
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://static.crates.io/crates/zruntime/zruntime-0.2.4.crate",
-        "sha256": "ac67096b97c00742108c4674db6bb6178adb78c4b66a506b0e4a7a9593aa5d9e",
-        "dest": "cargo/vendor/zruntime-0.2.4"
+        "url": "https://static.crates.io/crates/zocket/zocket-0.2.1.crate",
+        "sha256": "5c1011bb7a399425406a26c6f596feccb54832e0aa26faec7281561a5c514cc1",
+        "dest": "cargo/vendor/zocket-0.2.1"
     },
     {
         "type": "inline",
-        "contents": "{\"package\": \"ac67096b97c00742108c4674db6bb6178adb78c4b66a506b0e4a7a9593aa5d9e\", \"files\": {}}",
-        "dest": "cargo/vendor/zruntime-0.2.4",
+        "contents": "{\"package\": \"5c1011bb7a399425406a26c6f596feccb54832e0aa26faec7281561a5c514cc1\", \"files\": {}}",
+        "dest": "cargo/vendor/zocket-0.2.1",
+        "dest-filename": ".cargo-checksum.json"
+    },
+    {
+        "type": "archive",
+        "archive-type": "tar-gzip",
+        "url": "https://static.crates.io/crates/zoter/zoter-0.3.0.crate",
+        "sha256": "f443372a23cd604c033c0ada0ac496fab76f72d77bc994ab6a25b71a293bb71b",
+        "dest": "cargo/vendor/zoter-0.3.0"
+    },
+    {
+        "type": "inline",
+        "contents": "{\"package\": \"f443372a23cd604c033c0ada0ac496fab76f72d77bc994ab6a25b71a293bb71b\", \"files\": {}}",
+        "dest": "cargo/vendor/zoter-0.3.0",
+        "dest-filename": ".cargo-checksum.json"
+    },
+    {
+        "type": "archive",
+        "archive-type": "tar-gzip",
+        "url": "https://static.crates.io/crates/zruntime/zruntime-0.2.5.crate",
+        "sha256": "48c0667dd8e1db295f4b839a567215743351653ab1668026f47bf8ebc848eb23",
+        "dest": "cargo/vendor/zruntime-0.2.5"
+    },
+    {
+        "type": "inline",
+        "contents": "{\"package\": \"48c0667dd8e1db295f4b839a567215743351653ab1668026f47bf8ebc848eb23\", \"files\": {}}",
+        "dest": "cargo/vendor/zruntime-0.2.5",
         "dest-filename": ".cargo-checksum.json"
     },
     {

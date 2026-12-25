@@ -1,0 +1,52 @@
+{
+  "id": "io.github.wolfeg.CosmicExtAppletDae",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "25.08",
+  "base": "com.system76.Cosmic.BaseApp",
+  "base-version": "stable",
+  "sdk": "org.freedesktop.Sdk",
+  "sdk-extensions": [
+    "org.freedesktop.Sdk.Extension.rust-stable"
+  ],
+  "command": "cosmic-ext-applet-dae",
+  "finish-args": [
+    "--share=ipc",
+    "--share=network",
+    "--socket=wayland",
+    "--device=dri",
+    "--talk-name=com.system76.CosmicSettingsDaemon",
+    "--talk-name=com.system76.CosmicSettingsDaemon.*",
+    "--filesystem=xdg-config/cosmic:ro",
+    "--filesystem=xdg-config/cosmic/io.github.wolfeg.CosmicExtAppletDae:create"
+  ],
+  "build-options": {
+    "append-path": "/usr/lib/sdk/rust-stable/bin",
+    "env": {
+      "CARGO_HOME": "/run/build/cosmic-ext-applet-dae/cargo"
+    }
+  },
+  "modules": [
+    {
+      "name": "cosmic-ext-applet-dae",
+      "buildsystem": "simple",
+      "build-commands": [
+        "cargo --offline fetch --manifest-path Cargo.toml --verbose",
+        "cargo --offline build --release --locked --verbose",
+        "install -Dm0755 target/release/cosmic-ext-applet-dae /app/bin/cosmic-ext-applet-dae",
+        "install -Dm0644 target/xdgen/app.desktop /app/share/applications/io.github.wolfeg.CosmicExtAppletDae.desktop",
+        "install -Dm0644 target/xdgen/app.metainfo.xml /app/share/metainfo/io.github.wolfeg.CosmicExtAppletDae.metainfo.xml",
+        "install -Dm0644 resources/icons/hicolor/scalable/apps/io.github.wolfeg.CosmicExtAppletDae.svg /app/share/icons/hicolor/scalable/apps/io.github.wolfeg.CosmicExtAppletDae.svg",
+        "install -Dm0644 resources/icons/hicolor/scalable/status/io.github.wolfeg.CosmicExtAppletDae-symbolic.svg /app/share/icons/hicolor/scalable/status/io.github.wolfeg.CosmicExtAppletDae-symbolic.svg"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/Wolfeg/cosmic-ext-applet-dae.git",
+          "tag": "v0.1.0",
+          "commit": "59e21cc002ec584332213c8de5769ae79074b060"
+        },
+        "cargo-sources.json"
+      ]
+    }
+  ]
+}

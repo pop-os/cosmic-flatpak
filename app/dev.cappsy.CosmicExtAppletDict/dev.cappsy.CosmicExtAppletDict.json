@@ -36,8 +36,8 @@
       "sources": [
         {
           "type": "git",
-          "url": "https://github.com/cappsyco/cosmic-ext-applet-dict.git",
-	  "tag": "v0.4.4"
+          "url": "https://github.com/cosmic-ext-orbit/cosmic-ext-applet-dict.git",
+	  "tag": "v0.5.0"
         },
         "./cargo-sources.json"
       ]

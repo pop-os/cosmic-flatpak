@@ -1,0 +1,51 @@
+{
+  "id": "io.github.moe5m.CosmicExtAppletChromeProfiles",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "25.08",
+  "base": "com.system76.Cosmic.BaseApp",
+  "base-version": "stable",
+  "sdk": "org.freedesktop.Sdk",
+  "sdk-extensions": ["org.freedesktop.Sdk.Extension.rust-stable"],
+  "command": "cosmic-ext-applet-chrome-profiles",
+  "finish-args": [
+    "--share=ipc",
+    "--socket=wayland",
+    "--device=dri",
+    "--talk-name=org.freedesktop.Flatpak",
+    "--filesystem=~/.var/app/com.google.Chrome:ro",
+    "--filesystem=~/.config/google-chrome:ro",
+    "--filesystem=~/.var/app/org.chromium.Chromium:ro",
+    "--filesystem=~/.config/chromium:ro",
+    "--filesystem=~/snap/chromium:ro"
+  ],
+  "build-options": {
+    "append-path": "/usr/lib/sdk/rust-stable/bin",
+    "env": {
+      "CARGO_HOME": "/run/build/cosmic-ext-applet-chrome-profiles/cargo",
+      "CARGO_NET_OFFLINE": "true"
+    }
+  },
+  "modules": [
+    {
+      "name": "cosmic-ext-applet-chrome-profiles",
+      "buildsystem": "simple",
+      "build-commands": [
+        "cargo --offline fetch --manifest-path Cargo.toml --verbose",
+        "cargo --offline build --release --verbose",
+        "install -Dm755 target/release/cosmic-ext-applet-chrome-profiles /app/bin/cosmic-ext-applet-chrome-profiles",
+        "install -Dm644 data/io.github.moe5m.CosmicExtAppletChromeProfiles.desktop /app/share/applications/io.github.moe5m.CosmicExtAppletChromeProfiles.desktop",
+        "install -Dm644 data/io.github.moe5m.CosmicExtAppletChromeProfiles.metainfo.xml /app/share/metainfo/io.github.moe5m.CosmicExtAppletChromeProfiles.metainfo.xml",
+        "install -Dm644 data/icons/io.github.moe5m.CosmicExtAppletChromeProfiles.svg /app/share/icons/hicolor/scalable/apps/io.github.moe5m.CosmicExtAppletChromeProfiles.svg"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/Moe5M/cosmic-ext-applet-chrome-profiles.git",
+          "tag": "v0.1.0",
+          "commit": "607761622c0ef3ec819ff49211ee08a2c608bde5"
+        },
+        "cargo-sources.json"
+      ]
+    }
+  ]
+}

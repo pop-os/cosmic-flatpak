@@ -58,7 +58,7 @@
         {
           "type": "git",
           "url": "https://github.com/uutzinger/cosmic-ext-applet-mounter.git",
-          "commit": "13e204ec93049587611978c0cfbad0f9e0a5968c"
+          "commit": "fa691017debb1741782722e745a1e82c0ffe3451"
         },
         "./cargo-sources.json"
       ]

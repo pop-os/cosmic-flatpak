@@ -1,0 +1,67 @@
+{
+  "$schema": "https://raw.githubusercontent.com/flatpak/flatpak-builder/main/data/flatpak-manifest.schema.json",
+  "id": "io.github.glima.CosmicExtAppletMare",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "26.08",
+  "base": "com.system76.Cosmic.BaseApp",
+  "base-version": "stable",
+  "sdk": "org.freedesktop.Sdk",
+  "sdk-extensions": [
+    "org.freedesktop.Sdk.Extension.rust-stable"
+  ],
+  "command": "cosmic-ext-applet-mare",
+  "finish-args": [
+    "--share=ipc",
+    "--share=network",
+    "--socket=wayland",
+    "--socket=pulseaudio",
+    "--device=dri",
+    "--filesystem=xdg-config/cosmic:ro",
+    "--filesystem=xdg-config/cosmic/io.github.cosmic-applet-mare:create",
+    "--filesystem=xdg-config/mimeapps.list:ro",
+    "--filesystem=xdg-cache/cosmic-applet-mare:create",
+    "--talk-name=com.system76.CosmicSettingsDaemon",
+    "--talk-name=com.system76.CosmicSettingsDaemon.*",
+    "--talk-name=org.freedesktop.secrets",
+    "--own-name=org.mpris.MediaPlayer2.Mare"
+  ],
+  "build-options": {
+    "append-path": "/usr/lib/sdk/rust-stable/bin",
+    "env": {
+      "CARGO_HOME": "/run/build/cosmic-ext-applet-mare/cargo",
+      "CARGO_NET_OFFLINE": "true"
+    }
+  },
+  "cleanup-commands": [
+    "/app/cleanup-BaseApp.sh"
+  ],
+  "modules": [
+    {
+      "name": "cosmic-ext-applet-mare",
+      "buildsystem": "simple",
+      "build-commands": [
+        "cargo --offline fetch --manifest-path Cargo.toml --locked --verbose",
+        "cargo --offline build --release --locked",
+        "cargo --offline build --release --locked -p mare-video-window",
+        "install -Dm0755 target/release/cosmic-ext-applet-mare /app/bin/cosmic-ext-applet-mare",
+        "install -Dm0755 target/release/mare-video-window /app/bin/mare-video-window",
+        "install -Dm0644 resources/app.desktop /app/share/applications/io.github.glima.CosmicExtAppletMare.desktop",
+        "install -Dm0644 resources/app-open.desktop /app/share/applications/io.github.glima.CosmicExtAppletMare.open.desktop",
+        "install -Dm0644 resources/app.metainfo.xml /app/share/metainfo/io.github.glima.CosmicExtAppletMare.metainfo.xml",
+        "install -Dm0644 resources/icon.svg /app/share/icons/hicolor/scalable/apps/io.github.glima.CosmicExtAppletMare.svg",
+        "install -Dm0644 resources/icon.svg /app/share/icons/hicolor/scalable/apps/io.github.glima.CosmicExtAppletMare-symbolic.svg",
+        "install -Dm0644 LICENSE /app/share/licenses/io.github.glima.CosmicExtAppletMare/LICENSE",
+        "update-desktop-database /app/share/applications"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/glima/mare-player.git",
+          "tag": "v0.5.1",
+          "commit": "cf5d2a91a2aa098c1ac0117d65abdee5e7b7b2e1"
+        },
+        "cargo-sources.json"
+      ]
+    }
+  ]
+}

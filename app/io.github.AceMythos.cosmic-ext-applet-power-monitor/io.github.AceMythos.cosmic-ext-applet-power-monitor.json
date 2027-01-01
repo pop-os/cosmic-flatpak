@@ -38,8 +38,8 @@
         {
           "type": "git",
           "url": "https://github.com/AceMythos/cosmic-power-monitor.git",
-          "tag": "v0.2.2",
-          "commit": "b30c1f41a5799998f748f21ff9614af2b11ec4ca"
+          "tag": "v3.0.0",
+          "commit": "afbb501f555198e0a5ff540ae82cf461ed30453a"
         },
         "cargo-sources.json"
       ]

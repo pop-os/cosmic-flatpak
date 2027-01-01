@@ -42,8 +42,8 @@
         {
           "type": "git",
           "url": "https://github.com/Wolfeg/cosmic-ext-applet-dae.git",
-          "tag": "v0.1.1",
-          "commit": "62014a9fbd84ef49e0790d3d35701bb632faa44e"
+          "tag": "v0.1.2",
+          "commit": "00ae7a454cd4314954e3708f7845452564cc32be"
         },
         "cargo-sources.json"
       ]

@@ -1,0 +1,48 @@
+{
+  "id": "io.github.victorstochero.cosmic-ext-applet-clock",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "25.08",
+  "sdk": "org.freedesktop.Sdk",
+  "sdk-extensions": ["org.freedesktop.Sdk.Extension.rust-stable"],
+  "base": "com.system76.Cosmic.BaseApp",
+  "base-version": "stable",
+  "command": "cosmic-ext-applet-clock",
+  "finish-args": [
+    "--socket=wayland",
+    "--share=ipc",
+    "--share=network",
+    "--device=dri",
+    "--filesystem=xdg-config/cosmic:ro",
+    "--filesystem=xdg-config/cosmic/io.github.victorstochero.cosmic-ext-applet-clock:create",
+    "--talk-name=com.system76.CosmicSettingsDaemon.*",
+    "--talk-name=org.gnome.OnlineAccounts"
+  ],
+  "build-options": {
+    "append-path": "/usr/lib/sdk/rust-stable/bin",
+    "env": {
+      "CARGO_HOME": "/run/build/cosmic-ext-applet-clock/cargo"
+    }
+  },
+  "modules": [
+    {
+      "name": "cosmic-ext-applet-clock",
+      "buildsystem": "simple",
+      "build-commands": [
+        "cargo build --release --locked --offline -p cosmic-ext-applet-clock",
+        "install -Dm755 target/release/cosmic-ext-applet-clock /app/bin/cosmic-ext-applet-clock",
+        "install -Dm644 clock/data/io.github.victorstochero.cosmic-ext-applet-clock.desktop /app/share/applications/io.github.victorstochero.cosmic-ext-applet-clock.desktop",
+        "install -Dm644 clock/data/io.github.victorstochero.cosmic-ext-applet-clock.metainfo.xml /app/share/metainfo/io.github.victorstochero.cosmic-ext-applet-clock.metainfo.xml",
+        "install -Dm644 clock/data/io.github.victorstochero.cosmic-ext-applet-clock.svg /app/share/icons/hicolor/scalable/apps/io.github.victorstochero.cosmic-ext-applet-clock.svg",
+        "install -Dm644 LICENSE /app/share/licenses/io.github.victorstochero.cosmic-ext-applet-clock/LICENSE"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/VictorStochero/cosmic-ext-applets.git",
+          "commit": "52d5977b19930bb54406ce21f43b1e42feba3312"
+        },
+        "cargo-sources.json"
+      ]
+    }
+  ]
+}

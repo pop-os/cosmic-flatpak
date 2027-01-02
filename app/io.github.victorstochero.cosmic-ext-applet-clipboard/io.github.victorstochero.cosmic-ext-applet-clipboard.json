@@ -1,0 +1,45 @@
+{
+  "id": "io.github.victorstochero.cosmic-ext-applet-clipboard",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "25.08",
+  "sdk": "org.freedesktop.Sdk",
+  "sdk-extensions": ["org.freedesktop.Sdk.Extension.rust-stable"],
+  "base": "com.system76.Cosmic.BaseApp",
+  "base-version": "stable",
+  "command": "cosmic-ext-applet-clipboard",
+  "finish-args": [
+    "--socket=wayland",
+    "--share=ipc",
+    "--device=dri",
+    "--filesystem=xdg-config/cosmic:ro",
+    "--talk-name=com.system76.CosmicSettingsDaemon.*"
+  ],
+  "build-options": {
+    "append-path": "/usr/lib/sdk/rust-stable/bin",
+    "env": {
+      "CARGO_HOME": "/run/build/cosmic-ext-applet-clipboard/cargo"
+    }
+  },
+  "modules": [
+    {
+      "name": "cosmic-ext-applet-clipboard",
+      "buildsystem": "simple",
+      "build-commands": [
+        "cargo build --release --locked --offline -p cosmic-ext-applet-clipboard",
+        "install -Dm755 target/release/cosmic-ext-applet-clipboard /app/bin/cosmic-ext-applet-clipboard",
+        "install -Dm644 clipboard/data/io.github.victorstochero.cosmic-ext-applet-clipboard.desktop /app/share/applications/io.github.victorstochero.cosmic-ext-applet-clipboard.desktop",
+        "install -Dm644 clipboard/data/io.github.victorstochero.cosmic-ext-applet-clipboard.metainfo.xml /app/share/metainfo/io.github.victorstochero.cosmic-ext-applet-clipboard.metainfo.xml",
+        "install -Dm644 clipboard/data/io.github.victorstochero.cosmic-ext-applet-clipboard.svg /app/share/icons/hicolor/scalable/apps/io.github.victorstochero.cosmic-ext-applet-clipboard.svg",
+        "install -Dm644 LICENSE /app/share/licenses/io.github.victorstochero.cosmic-ext-applet-clipboard/LICENSE"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/VictorStochero/cosmic-ext-applets.git",
+          "commit": "52d5977b19930bb54406ce21f43b1e42feba3312"
+        },
+        "cargo-sources.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "io.github.victorstochero.cosmic-ext-applet-lock-keys",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "25.08",
+  "sdk": "org.freedesktop.Sdk",
+  "sdk-extensions": ["org.freedesktop.Sdk.Extension.rust-stable"],
+  "base": "com.system76.Cosmic.BaseApp",
+  "base-version": "stable",
+  "command": "cosmic-ext-applet-lock-keys",
+  "finish-args": [
+    "--socket=wayland",
+    "--share=ipc",
+    "--device=dri",
+    "--filesystem=xdg-config/cosmic:ro",
+    "--talk-name=com.system76.CosmicSettingsDaemon.*"
+  ],
+  "build-options": {
+    "append-path": "/usr/lib/sdk/rust-stable/bin",
+    "env": {
+      "CARGO_HOME": "/run/build/cosmic-ext-applet-lock-keys/cargo"
+    }
+  },
+  "modules": [
+    {
+      "name": "cosmic-ext-applet-lock-keys",
+      "buildsystem": "simple",
+      "build-commands": [
+        "cargo build --release --locked --offline -p cosmic-ext-applet-lock-keys",
+        "install -Dm755 target/release/cosmic-ext-applet-lock-keys /app/bin/cosmic-ext-applet-lock-keys",
+        "install -Dm644 lock-keys/data/io.github.victorstochero.cosmic-ext-applet-lock-keys.desktop /app/share/applications/io.github.victorstochero.cosmic-ext-applet-lock-keys.desktop",
+        "install -Dm644 lock-keys/data/io.github.victorstochero.cosmic-ext-applet-lock-keys.metainfo.xml /app/share/metainfo/io.github.victorstochero.cosmic-ext-applet-lock-keys.metainfo.xml",
+        "install -Dm644 lock-keys/data/io.github.victorstochero.cosmic-ext-applet-lock-keys.svg /app/share/icons/hicolor/scalable/apps/io.github.victorstochero.cosmic-ext-applet-lock-keys.svg",
+        "install -Dm644 LICENSE /app/share/licenses/io.github.victorstochero.cosmic-ext-applet-lock-keys/LICENSE"
+      ],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/VictorStochero/cosmic-ext-applets.git",
+          "commit": "52d5977b19930bb54406ce21f43b1e42feba3312"
+        },
+        "cargo-sources.json"
+      ]
+    }
+  ]
+}

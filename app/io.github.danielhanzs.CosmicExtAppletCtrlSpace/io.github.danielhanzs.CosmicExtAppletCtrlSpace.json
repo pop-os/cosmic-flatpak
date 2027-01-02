@@ -23,6 +23,8 @@
     "--talk-name=org.mpris.MediaPlayer2.*",
     "--talk-name=org.a11y.Bus",
     "--talk-name=org.gnome.evolution.dataserver.*",
+    "--talk-name=org.kde.kdeconnect",
+    "--talk-name=org.kde.kdeconnect.daemon",
     "--system-talk-name=org.freedesktop.NetworkManager",
     "--system-talk-name=org.bluez",
     "--system-talk-name=org.freedesktop.UPower",
@@ -50,12 +52,12 @@
         {
           "type": "git",
           "url": "https://github.com/danielhanzs/ctrl-space.git",
-          "tag": "v2.5.2",
+          "tag": "v2.5.3",
           "x-checker-data": {
             "type": "git",
             "tag-pattern": "^v([\\d.]+)$"
           },
-          "commit": "34ea453d8aee4b6e2f081869a6876e1341d1c8f5"
+          "commit": "a393fe31c86feda1e8b84607ecd1dccc17e77f4e"
         },
         "cargo-sources.json"
       ]
